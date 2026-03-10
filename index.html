@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>A message for Nael</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(#0f2027,#203a43,#2c5364);
+color:white;
+overflow:hidden;
+}
+
+.container{
+margin-top:120px;
+padding:20px;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+margin-top:20px;
+background:#4fc3f7;
+color:white;
+}
+
+.choice{
+margin:10px;
+background:#90caf9;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:#8fd3ff;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+
+<h1>Hey Nael 💙</h1>
+<p>I know you've been working really hard lately.</p>
+<p>So Wawa made something for you.</p>
+
+<button onclick="start()">Start</button>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f1c6b2d7.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function start(){
+document.getElementById("content").innerHTML = `
+<h2>Can you guess why Wawa made this website?</h2>
+
+<button class="choice" onclick="wrong()">To annoy you 😆</button>
+<br>
+<button class="choice" onclick="right()">To cheer you up 💙</button>
+<br>
+<button class="choice" onclick="wrong()">Just random</button>
+`
+}
+
+function wrong(){
+alert("Hmm not really 😅 try again")
+}
+
+function right(){
+document.getElementById("content").innerHTML = `
+<h2>Correct 💙</h2>
+<p>I know work can be exhausting sometimes.</p>
+<p>But you're doing really well.</p>
+<p>Wawa is really proud of you.</p>
+
+<button onclick="next()">Continue</button>
+`
+}
+
+function next(){
+document.getElementById("content").innerHTML = `
+<h2>But there's something else...</h2>
+<p>Something Wawa wanted to tell you.</p>
+
+<button onclick="confess()">Open it</button>
+`
+}
+
+function confess(){
+document.getElementById("content").innerHTML = `
+<h2>Nael...</h2>
+<p>I didn't plan this.</p>
+<p>But somewhere along the way...</p>
+<p>Wawa started liking you.</p>
+<p>Maybe even more than that.</p>
+
+<h3>So please keep doing your best.</h3>
+<p>Wawa will be quietly cheering for you. 💙</p>
+`
+}
+
+/* hearts */
+
+function createHeart(){
+let heart=document.createElement("div")
+heart.classList.add("heart")
+heart.innerHTML="💙"
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(Math.random()*3+2)+"s"
+heart.style.fontSize=(Math.random()*20+10)+"px"
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},5000)
+}
+
+setInterval(createHeart,300)
+
+</script>
+
+</body>
+</html>
